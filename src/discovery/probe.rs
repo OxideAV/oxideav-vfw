@@ -77,10 +77,10 @@ const DSHOW_CLSID_CANDIDATES: &[(&str, [u8; 16])] = &[
 #[non_exhaustive]
 pub enum Kind {
     /// Exports `DriverProc`; `ICOpen` returned a non-NULL HIC for
-    /// at least one of the [`VFW_FOURCC_CANDIDATES`].
+    /// at least one of the `VFW_FOURCC_CANDIDATES`.
     Vfw,
     /// Exports `DllGetClassObject`; at least one of the static
-    /// [`DSHOW_CLSID_CANDIDATES`] returned an `IClassFactory`.
+    /// `DSHOW_CLSID_CANDIDATES` returned an `IClassFactory`.
     DirectShow,
     /// Neither path succeeded. Recorded so we don't re-probe.
     Unsupported,

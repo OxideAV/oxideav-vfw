@@ -9,7 +9,7 @@
 //!   probes each `*.dll` / `*.ax` through a fresh
 //!   [`Sandbox`], and registers one
 //!   [`oxideav_core::CodecInfo`] per recognised FourCC.
-//! * A [`oxideav_core::Codec`] / [`oxideav_core::Decoder`] adapter
+//! * A `oxideav_core::Codec` / [`oxideav_core::Decoder`] adapter
 //!   that owns a [`Sandbox`] across packets and dispatches
 //!   `send_packet` → `ic_decompress` → `Frame::Video`.
 //! * The [`register`] entry point that the framework consumes

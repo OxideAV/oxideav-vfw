@@ -116,10 +116,10 @@ impl DiscoveryEntry {
     /// size)`. Used by the cache layer to decide whether to honour
     /// or invalidate a stored entry.
     ///
-    /// Round 217 paired this with [`super::CacheEntry::matches`] —
+    /// Round 217 paired this with [`super::CacheEntry::matches`](crate::discovery::CacheEntry::matches) —
     /// the two methods share the exact same triple-equality
     /// contract so an in-memory [`DiscoveryEntry`] and its on-disk
-    /// [`super::CacheEntry`] mirror image can be queried with the
+    /// [`super::CacheEntry`](crate::discovery::CacheEntry) mirror image can be queried with the
     /// same shape of staleness check. Drift between the two
     /// previously had to be caught by hand-mirroring `==` chains in
     /// `Cache::lookup` — the round-217 dedupe routes `Cache::lookup`

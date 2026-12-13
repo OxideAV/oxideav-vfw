@@ -57,7 +57,7 @@ use super::probe::{FCC_TYPE_VIDC, Kind, fourcc_to_bytes};
 const SANDBOX_INSTR_LIMIT: u64 = 8_000_000_000;
 
 /// Backing-store record for one discovered codec. Stashed in the
-/// per-process [`record_table`] so the bare `fn`
+/// per-process `record_table` so the bare `fn`
 /// [`oxideav_core::DecoderFactory`] can reach it at
 /// `make_decoder` time.
 #[derive(Debug, Clone)]
@@ -222,7 +222,7 @@ fn parse_option_u32(params: &CodecParameters, key: &str) -> Option<u32> {
 /// passed into `ICCompress`. Mirrors the historical
 /// `0..=10000` range every Microsoft codec accepts at the trait
 /// surface. Lifted to a named constant in round 257 so the
-/// [`EncoderKnobs`] resolver and the [`SandboxedVfwEncoder::new`]
+/// [`EncoderKnobs`] resolver and the `SandboxedVfwEncoder::new`
 /// construction path can't drift apart on the clamp ceiling.
 pub const ENCODER_QUALITY_MAX: u32 = 10_000;
 
@@ -249,7 +249,7 @@ pub const ENCODER_KNOB_DATA_RATE: &str = "data_rate";
 /// in [`EncoderKnobs`] field order. This is the bridge's complete
 /// option vocabulary: a key absent from this list is silently
 /// ignored by [`resolve_encoder_knobs`] (and therefore by
-/// [`SandboxedVfwEncoder::new`]) under the best-effort policy.
+/// `SandboxedVfwEncoder::new`) under the best-effort policy.
 /// [`unrecognized_encoder_knobs`] diffs a caller's bag against this
 /// list so a typo'd key can be surfaced as a warning instead of
 /// vanishing. A future fourth knob must be appended here in the
@@ -263,7 +263,7 @@ pub const ENCODER_KNOB_KEYS: [&str; 3] = [
 ];
 
 /// Round 257 — typed view of the optional `CodecParameters.options`
-/// knobs the [`SandboxedVfwEncoder`] honours.
+/// knobs the `SandboxedVfwEncoder` honours.
 ///
 /// The encoder reads three string-keyed `u32` knobs at construction
 /// time (`"quality"`, `"keyint"`, `"data_rate"`) and applies them
@@ -276,7 +276,7 @@ pub const ENCODER_KNOB_KEYS: [&str; 3] = [
 /// fields.
 ///
 /// Build one with [`resolve_encoder_knobs`]; the parser is the
-/// single source of truth shared with [`SandboxedVfwEncoder::new`].
+/// single source of truth shared with `SandboxedVfwEncoder::new`.
 ///
 /// ### Semantics
 /// * `quality` — VfW quality slot, clamped to
@@ -350,7 +350,7 @@ impl Default for EncoderKnobs {
 /// [`CodecParameters::options`] into a typed [`EncoderKnobs`].
 ///
 /// This is the **single source of truth** for the encoder's
-/// option-parsing surface: [`SandboxedVfwEncoder::new`] routes
+/// option-parsing surface: `SandboxedVfwEncoder::new` routes
 /// through it, and downstream callers (CLI / integration tests /
 /// pipeline pre-validators) can call it directly without first
 /// constructing an encoder. The struct is `Copy`, so it round-trips
@@ -467,7 +467,7 @@ pub fn register_codec_info(ctx: &mut RuntimeContext, codec_id: &str, fourcc: &st
 /// Shared `make_decoder` factory — looks up the per-codec record
 /// stashed by [`register_factory_for_id`] at register-time.
 ///
-/// VfW codecs return a real [`SandboxedVfwDecoder`]. DirectShow
+/// VfW codecs return a real `SandboxedVfwDecoder`. DirectShow
 /// codecs return `Err(Unsupported)` for round 28 — the full
 /// `IPin::Receive → IMemAllocator → IMediaSample` host wiring
 /// arrives in round 29.
@@ -496,7 +496,7 @@ pub fn make_decoder(params: &CodecParameters) -> Result<Box<dyn Decoder>> {
 /// Shared `make_encoder` factory — the encode-side mirror of
 /// [`make_decoder`]. Looks up the per-codec [`DiscoveryRecord`]
 /// stashed by [`register_factory_for_id`] and, for `Kind::Vfw`
-/// codecs, constructs a [`SandboxedVfwEncoder`] that drives the
+/// codecs, constructs a `SandboxedVfwEncoder` that drives the
 /// `ICCompressQuery → ICCompressBegin → ICCompress → ICCompressEnd`
 /// lifecycle through the ud-emulator bridge.
 ///
@@ -3276,7 +3276,7 @@ fn surface_received_dshow_frame(
 }
 
 /// Stream-level pixel format for [`Frame::Video`]s emitted by
-/// [`SandboxedVfwDecoder`]. The decoder always renders to
+/// `SandboxedVfwDecoder`. The decoder always renders to
 /// [`PixelFormat::Bgr24`] — VfW codecs reliably honour BI_RGB
 /// 24bpp output (round-24 confirmed mpg4c32 rejects 32bpp + most
 /// YUV outputs); the bottom-up storage is flipped to top-down
